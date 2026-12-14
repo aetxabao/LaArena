@@ -36,7 +36,7 @@ public class Inventario implements Imprimible
         this.arma1 = armaValida(arma1);
         this.arma2 = armaValida(arma2);
         this.armaEnUso = this.arma1;
-        tienePocionVida = true;
+        this.tienePocionVida = true;
     }
 
     /**
@@ -47,11 +47,10 @@ public class Inventario implements Imprimible
     public Inventario(Arma arma1)
     {
         // TODO Ejercicio 2.1
-        this(arma1, null);
-//        this.arma1 = armaValida(arma1);
-//        this.arma2 = new Arma();
-//        this.armaEnUso = this.arma1;
-//        tienePocionVida = true;
+        this.arma1 = armaValida(arma1);
+        this.arma2 = new Arma();
+        this.armaEnUso = this.arma1;
+        this.tienePocionVida = true;
     }
 
     /**
@@ -60,6 +59,10 @@ public class Inventario implements Imprimible
     public Inventario()
     {
         // TODO Ejercicio 2.1
+        this.arma1 = new Arma();
+        this.arma2 = new Arma();
+        this.armaEnUso = this.arma1;
+        this.tienePocionVida = true;
     }
 
     /**
@@ -85,7 +88,8 @@ public class Inventario implements Imprimible
     public Arma cambiarArma()
     {
         // TODO Ejercicio 2.2 (sustituye el return null)
-        return null;
+        armaEnUso = armaEnUso == arma1 ? arma2 : arma1;
+        return armaEnUso;
     }
 
     /**
@@ -99,7 +103,12 @@ public class Inventario implements Imprimible
     public int usarPocion()
     {
         // TODO Ejercicio 2.3 (sustituye el return 0)
-        return 0;
+        int vida = 0;
+        if (tienePocionVida) {
+            vida = Dado.tirarDado(MIN_CURACION, MAX_CURACION);
+            tienePocionVida = false;
+        }
+        return vida;
     }
 
     /**
@@ -159,11 +168,7 @@ public class Inventario implements Imprimible
     public void setArma1(Arma arma1)
     {
         // TODO Ejercicio 2.4
-        boolean enUso = this.armaEnUso == this.arma1;
-        this.arma1 = armaValida(arma1);
-        if (enUso) {
-            this.armaEnUso = this.arma1;
-        }
+        this.arma1 = arma1;
     }
 
     /**
@@ -183,10 +188,7 @@ public class Inventario implements Imprimible
     public void setArma2(Arma arma2)
     {
         // TODO Ejercicio 2.4
-        this.arma2 = armaValida(arma2);
-        if (armaEnUso != this.arma1) {
-            this.armaEnUso = this.arma2;
-        }
+        this.arma2 = arma2;
     }
 
     /**
